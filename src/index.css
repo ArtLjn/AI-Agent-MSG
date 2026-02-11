@@ -1,0 +1,344 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 25% 5%;
+    --foreground: 0 0% 100%;
+    --card: 210 25% 8%;
+    --card-foreground: 0 0% 100%;
+    --popover: 210 25% 8%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 78 100% 67%;
+    --primary-foreground: 210 25% 5%;
+    --secondary: 210 20% 12%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 20% 15%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 78 100% 67%;
+    --accent-foreground: 210 25% 5%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 20% 15%;
+    --input: 210 20% 15%;
+    --ring: 78 100% 67%;
+    --radius: 0.5rem;
+    
+    /* Custom easing functions */
+    --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-expo-in: cubic-bezier(0.7, 0, 0.84, 0);
+    --ease-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    @apply bg-intel-bg text-intel-text font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  
+  ::selection {
+    background: rgba(208, 255, 89, 0.3);
+    color: #fff;
+  }
+}
+
+@layer components {
+  /* Intel Card Styles */
+  .intel-card {
+    @apply bg-intel-bg-secondary border border-intel-border rounded-lg;
+    @apply transition-all duration-300;
+    @apply hover:border-intel-accent/30 hover:shadow-glow-sm;
+  }
+  
+  .intel-card-hover {
+    @apply hover:-translate-y-1 hover:shadow-glow;
+  }
+  
+  /* Tag Styles */
+  .tag {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium;
+  }
+  
+  .tag-llm {
+    @apply bg-intel-accent/10 text-intel-accent border border-intel-accent/30;
+  }
+  
+  .tag-video {
+    @apply bg-category-video/10 text-category-video border border-category-video/30;
+  }
+  
+  .tag-robotics {
+    @apply bg-category-robotics/10 text-category-robotics border border-category-robotics/30;
+  }
+  
+  .tag-agents {
+    @apply bg-category-agents/10 text-category-agents border border-category-agents/30;
+  }
+  
+  .tag-opensource {
+    @apply bg-category-opensource/10 text-category-opensource border border-category-opensource/30;
+  }
+  
+  .tag-hardware {
+    @apply bg-category-hardware/10 text-category-hardware border border-category-hardware/30;
+  }
+  
+  .tag-research {
+    @apply bg-category-research/10 text-category-research border border-category-research/30;
+  }
+  
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-white via-intel-accent to-white bg-clip-text text-transparent;
+    background-size: 200% auto;
+    animation: gradient-shift 8s ease infinite;
+  }
+  
+  /* Glow Effects */
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(208, 255, 89, 0.3);
+  }
+  
+  .glow-accent-strong {
+    box-shadow: 0 0 40px rgba(208, 255, 89, 0.5);
+  }
+  
+  /* Reading Container */
+  .reading-container {
+    @apply max-w-[700px] mx-auto;
+  }
+  
+  /* Code Block Styles */
+  .code-block {
+    @apply bg-intel-bg-tertiary rounded-lg p-4 font-mono text-sm overflow-x-auto;
+  }
+  
+  /* Link Underline Animation */
+  .link-underline {
+    @apply relative;
+  }
+  
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-px bg-intel-accent;
+    transition: width 0.3s var(--ease-expo-out);
+  }
+  
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+  
+  /* Scrollbar Styles */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-intel-bg-secondary rounded;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-intel-border rounded;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-intel-text-tertiary;
+  }
+  
+  /* Progress Bar */
+  .progress-bar {
+    @apply fixed top-0 left-0 h-0.5 bg-intel-accent z-50;
+    transition: width 0.1s linear;
+  }
+  
+  /* Section Styles */
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+  
+  /* Container */
+  .container-intel {
+    @apply max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Button Styles */
+  .btn-primary {
+    @apply bg-intel-accent text-intel-bg font-medium px-6 py-2.5 rounded-lg;
+    @apply transition-all duration-300;
+    @apply hover:shadow-glow hover:scale-[1.02];
+  }
+  
+  .btn-secondary {
+    @apply bg-intel-bg-secondary border border-intel-border text-intel-text font-medium px-6 py-2.5 rounded-lg;
+    @apply transition-all duration-300;
+    @apply hover:border-intel-accent/50 hover:text-intel-accent;
+  }
+  
+  /* Input Styles */
+  .input-intel {
+    @apply bg-intel-bg-secondary border border-intel-border rounded-lg px-4 py-3;
+    @apply text-intel-text placeholder:text-intel-text-tertiary;
+    @apply focus:outline-none focus:border-intel-accent focus:ring-1 focus:ring-intel-accent/30;
+    @apply transition-all duration-300;
+  }
+  
+  /* Navigation Link */
+  .nav-link {
+    @apply text-intel-text-secondary hover:text-intel-accent transition-colors duration-300;
+    @apply relative;
+  }
+  
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-1/2 w-0 h-px bg-intel-accent;
+    transition: all 0.3s var(--ease-expo-out);
+    transform: translateX(-50%);
+  }
+  
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+  
+  /* Article Content Styles */
+  .article-content h1 {
+    @apply text-3xl md:text-4xl font-bold text-intel-text mb-6;
+  }
+  
+  .article-content h2 {
+    @apply text-2xl md:text-3xl font-semibold text-intel-text mt-10 mb-4;
+  }
+  
+  .article-content h3 {
+    @apply text-xl md:text-2xl font-semibold text-intel-text mt-8 mb-3;
+  }
+  
+  .article-content p {
+    @apply text-intel-text-secondary leading-relaxed mb-4;
+  }
+  
+  .article-content ul, .article-content ol {
+    @apply mb-4 pl-6;
+  }
+  
+  .article-content ul {
+    @apply list-disc;
+  }
+  
+  .article-content ol {
+    @apply list-decimal;
+  }
+  
+  .article-content li {
+    @apply text-intel-text-secondary mb-2;
+  }
+  
+  .article-content blockquote {
+    @apply border-l-2 border-intel-accent pl-4 py-2 my-6 bg-intel-accent/5 rounded-r;
+  }
+  
+  .article-content blockquote p {
+    @apply text-intel-text italic mb-0;
+  }
+  
+  .article-content code {
+    @apply font-mono text-sm bg-intel-bg-tertiary px-1.5 py-0.5 rounded text-intel-accent;
+  }
+  
+  .article-content pre {
+    @apply bg-intel-bg-tertiary rounded-lg p-4 overflow-x-auto my-6;
+  }
+  
+  .article-content pre code {
+    @apply bg-transparent px-0 py-0 text-intel-text-secondary;
+  }
+  
+  .article-content a {
+    @apply text-intel-accent hover:underline;
+  }
+  
+  .article-content img {
+    @apply rounded-lg my-6 max-w-full;
+  }
+  
+  .article-content hr {
+    @apply border-intel-border my-8;
+  }
+  
+  .article-content table {
+    @apply w-full border-collapse my-6;
+  }
+  
+  .article-content th, .article-content td {
+    @apply border border-intel-border px-4 py-2 text-left;
+  }
+  
+  .article-content th {
+    @apply bg-intel-bg-secondary text-intel-text font-semibold;
+  }
+  
+  .article-content td {
+    @apply text-intel-text-secondary;
+  }
+}
+
+@layer utilities {
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+  
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
